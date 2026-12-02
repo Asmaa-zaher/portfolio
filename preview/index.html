@@ -280,8 +280,8 @@ html,body{margin:0;background:#070a1c}
 
 
 /* ---------- light / performance mode ---------- */
-html.lite .panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-  box-shadow:0 8px 26px rgba(3,6,24,.45)!important}
+html.lite .panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite .panel:not(#p-hero){box-shadow:0 8px 26px rgba(3,6,24,.45)!important}
 html.lite .aurora span{animation:none!important;filter:blur(60px)!important}
 html.lite .orb{animation:none!important}
 html.lite .chip3d{animation:none!important}
@@ -1211,4 +1211,4 @@ if(location.hash === "#admin") gate();
 })();
 </script>
 </body>
-</html>
+  </html>
