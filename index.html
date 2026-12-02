@@ -909,7 +909,7 @@ if(snap){
   document.documentElement.classList.add("snap");document.body.classList.add("snap");
   document.querySelectorAll("[data-count]").forEach(el=>{el.textContent=el.dataset.count+(el.dataset.suffix||"");});
 }
-document.querySelector(".photo-ring img").src=img_asmaa;
+document.querySelector(".photo-ring img").src=img_asmaa;fetch("photo-800.b64").then(function(r){return r.ok?r.text():null}).then(function(t){if(t)document.querySelector(".photo-ring img").src="data:image/jpeg;base64,"+t.trim()}).catch(function(){});
 buildDecor();
 placeDecor();
 renderMarquees();
