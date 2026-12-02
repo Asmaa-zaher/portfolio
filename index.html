@@ -1000,28 +1000,28 @@ function shell(title){
 }
 
 function gate(){
-  if(localStorage.getItem(LS_TOKEN) && (!PW_HASH || sessionStorage.getItem(LS_UNLOCK) === "1")){ main(); return; }
+  const unlocked = !PW_HASH || sessionStorage.getItem(LS_UNLOCK) === "1";
+  if(unlocked && localStorage.getItem(LS_TOKEN)){ main(); return; }
   const b = shell("Admin");
-  if(PW_HASH){
+  if(!unlocked){
     const pw = el("input", {type: "password", class: "adm-in", placeholder: "Admin password"});
     b.appendChild(el("label", {class: "adm-lab", text: "Password"}));
     b.appendChild(pw);
     b.appendChild(el("button", {class: "adm-btn", text: "Unlock", onclick: async () => {
       const h = await sha256hex(SALT + pw.value);
-      if(h === PW_HASH){ sessionStorage.setItem(LS_UNLOCK, "1"); main(); }
+      if(h === PW_HASH){ sessionStorage.setItem(LS_UNLOCK, "1"); gate(); }
       else status("Wrong password.", true);
     }}));
+    return;
   }
-  if(!localStorage.getItem(LS_TOKEN)){
-    const tk = el("input", {type: "password", class: "adm-in", placeholder: "GitHub token (repo contents: read and write)"});
-    b.appendChild(el("label", {class: "adm-lab", text: "GitHub token, kept in this browser only"}));
-    b.appendChild(tk);
-    b.appendChild(el("button", {class: "adm-btn", text: "Save token", onclick: () => {
-      if(!tk.value.trim()) return status("Paste the token first.", true);
-      localStorage.setItem(LS_TOKEN, tk.value.trim());
-      main();
-    }}));
-  }
+  const tk = el("input", {type: "password", class: "adm-in", placeholder: "GitHub token (repo contents: read and write)"});
+  b.appendChild(el("label", {class: "adm-lab", text: "GitHub token, kept in this browser only"}));
+  b.appendChild(tk);
+  b.appendChild(el("button", {class: "adm-btn", text: "Save token", onclick: () => {
+    if(!tk.value.trim()) return status("Paste the token first.", true);
+    localStorage.setItem(LS_TOKEN, tk.value.trim());
+    main();
+  }}));
 }
 
 async function main(){
