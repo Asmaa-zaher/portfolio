@@ -299,7 +299,7 @@ html.lite .panel{will-change:auto!important}
 @keyframes dgPulse{from{opacity:.18}to{opacity:.5}}
 .dg-bars{display:flex;gap:8px;align-items:flex-end;height:104px}
 .dg-bars i{width:12px;border-radius:5px;background:linear-gradient(180deg,var(--acc2),var(--acc1));transform-origin:bottom;animation:dgGrow 3.2s ease-in-out infinite alternate}
-.dg-chip{border:1px solid var(--card-brd,rgba(139,92,246,.35));border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;color:var(--acc2);background:color-mix(in srgb,var(--bg) 55%,transparent);animation:dgPulse 4.5s ease-in-out infinite alternate}
+.dg-chip{direction:ltr;unicode-bidi:isolate;border:1px solid var(--card-brd,rgba(139,92,246,.35));border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;color:var(--acc2);background:color-mix(in srgb,var(--bg) 55%,transparent);animation:dgPulse 4.5s ease-in-out infinite alternate}
 .dg-spin{animation:dgSpin 26s linear infinite}
 html.lite #databg{display:none!important}
 @media(max-width:760px){#databg .dg{opacity:.28}}
@@ -335,8 +335,8 @@ html.lite #databg{display:none!important}
       <circle cx="18" cy="24" r="4.5" fill="#22d3ee"/><circle cx="74" cy="12" r="5.5" fill="#8b5cf6"/><circle cx="126" cy="40" r="4.5" fill="#22d3ee"/><circle cx="46" cy="72" r="5.5" fill="#f472b6"/><circle cx="92" cy="106" r="4.5" fill="#22d3ee"/>
     </svg>
   </div>
-  <div class="dg" style="top:9vh;right:16vw;animation-duration:7.6s"><span class="dg-chip">7M+</span></div>
-  <div class="dg" style="bottom:30vh;left:12vw;animation-duration:6.8s;animation-delay:-2s"><span class="dg-chip">214K+</span></div>
+  <div class="dg" style="top:9vh;right:16vw;animation-duration:7.6s"><span class="dg-chip" dir="ltr">7M+</span></div>
+  <div class="dg" style="bottom:30vh;left:12vw;animation-duration:6.8s;animation-delay:-2s"><span class="dg-chip" dir="ltr">214K+</span></div>
 </div>
 
 
@@ -473,7 +473,7 @@ html.lite #databg{display:none!important}
     <div class="conn-grid">
       <a class="conn" href="https://linkedin.com/in/asmaa-zaher-6381b0256" target="_blank" rel="noopener"><div class="ic">💼</div><b>LinkedIn</b><span>asmaa-zaher-6381b0256</span></a>
       <a class="conn" href="https://github.com/Asmaa-zaher" target="_blank" rel="noopener"><div class="ic">🐙</div><b>GitHub</b><span>Asmaa-zaher</span></a>
-      <a class="conn" href="tel:+201129745423"><div class="ic">📞</div><b data-i18n="conn_call">Call me</b><span>+20 112 974 5423</span></a>
+      <a class="conn" href="tel:+201129745423"><div class="ic">📞</div><b data-i18n="conn_call">Phone</b><span>+20 112 974 5423</span></a>
       <a class="conn" href="mailto:semamd63@gmail.com"><div class="ic">✉️</div><b data-i18n="conn_mail">Email me</b><span>semamd63@gmail.com</span></a>
     <a class="conn" id="cvLink" href="#" target="_blank" rel="noopener" style="display:none"><div class="ic">📄</div><b data-i18n="conn_cv">My CV</b><span data-i18n="conn_cv_s">View the latest version</span></a></div>
   </section>
@@ -541,7 +541,7 @@ const I18N = {
     cert2_t:"Data Analysis Diploma (Excel and Power BI)",cert3_t:"DataCamp certificate",details:"Details",m_gh:"View on GitHub ↗",
     conn_tag:"Connect",conn_title:'Let\'s <em>connect</em>',
     conn_note:"Call, email or message me on LinkedIn — I'm always happy to talk data.",
-    conn_cv:"My CV",conn_cv_s:"View the latest version",conn_call:"Call me",conn_mail:"Email me",
+    conn_cv:"My CV",conn_cv_s:"View the latest version",conn_call:"Phone",conn_mail:"Email me",
     end_title:'Thanks for <em>flying through</em>',
     end_p:"© 2026 Asmaa Zaher · Designed & built with data in mind.",
     end_btn:"Back to the start",
@@ -1252,4 +1252,4 @@ if(location.hash === "#admin") gate();
 })();
 </script>
 </body>
-  </html>
+         </html>
