@@ -881,7 +881,14 @@ function applyContent(c){
     applyLang();
   }
   const cv=$("#cvLink");
-  if(cv){ if(c.cv&&c.cv.file){cv.setAttribute("href",c.cv.file);cv.style.display="";} else {cv.style.display="none";} }
+  if(cv){ if(c.cv&&c.cv.file){cv.setAttribute("href",c.cv.file);cv.style.display="";
+    if(/\.b64$/.test(c.cv.file)&&!cv.__b64){cv.__b64=1;cv.removeAttribute("target");cv.addEventListener("click",function(e){e.preventDefault();
+      fetch(cv.getAttribute("href"),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var bin=atob(t.replace(/\s/g,"")),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+        var url=URL.createObjectURL(new Blob([u],{type:"application/pdf"})),a=document.createElement("a");
+        a.href=url;a.download="Asmaa_Zaher_Data_Analyst_CV.pdf";document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(url);a.remove();},4000);}).catch(function(){});});}
+  } else {cv.style.display="none";} }
 }
 window.__applyContent=applyContent;
 window.__exportContent=()=>{const cv=$("#cvLink");return {version:1,
@@ -1252,4 +1259,4 @@ if(location.hash === "#admin") gate();
 })();
 </script>
 </body>
-         </html>
+  </html>
