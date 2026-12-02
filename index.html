@@ -92,7 +92,7 @@ body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg)
 .about-grid{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:center}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr;justify-items:center}.panel{padding:30px 24px}}
 .photo-ring{position:relative;width:220px;height:220px;display:grid;place-items:center}
-.photo-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#8b5cf6,#22d3ee,#f472b6,#8b5cf6);animation:spin 6s linear infinite}
+.photo-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#8b5cf6,#22d3ee,#f472b6,#8b5cf6)}
 .photo-ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .photo-ring img{position:relative;z-index:1;width:192px;height:192px;border-radius:50%;object-fit:cover}
@@ -278,6 +278,31 @@ html,body{margin:0;background:#070a1c}
 .adm-status.err{color:#f472b6}
 .adm-prev{max-width:100%;max-height:120px;border-radius:10px;border:1px solid rgba(139,92,246,.25);object-fit:contain;background:#05071a}
 
+
+/* ---------- light / performance mode ---------- */
+html.lite .panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite .panel:not(#p-hero){box-shadow:0 8px 26px rgba(3,6,24,.45)!important}
+html.lite .aurora span{animation:none!important;filter:blur(60px)!important}
+html.lite .orb{animation:none!important}
+html.lite .chip3d{animation:none!important}
+html.lite .marquee div{animation:none!important}
+html.lite .proj img,html.lite .conn{transition:none!important}
+html.lite #bg{opacity:.85}
+html.lite .panel{will-change:auto!important}
+
+/* ---------- animated data background (added preview layer) ---------- */
+#databg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#databg .dg{position:absolute;opacity:.4;animation:dgFloat 7s ease-in-out infinite alternate}
+@keyframes dgFloat{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
+@keyframes dgGrow{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes dgSpin{to{transform:rotate(360deg)}}
+@keyframes dgPulse{from{opacity:.18}to{opacity:.5}}
+.dg-bars{display:flex;gap:8px;align-items:flex-end;height:104px}
+.dg-bars i{width:12px;border-radius:5px;background:linear-gradient(180deg,var(--acc2),var(--acc1));transform-origin:bottom;animation:dgGrow 3.2s ease-in-out infinite alternate}
+.dg-chip{border:1px solid var(--card-brd,rgba(139,92,246,.35));border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;color:var(--acc2);background:color-mix(in srgb,var(--bg) 55%,transparent);animation:dgPulse 4.5s ease-in-out infinite alternate}
+.dg-spin{animation:dgSpin 26s linear infinite}
+html.lite #databg{display:none!important}
+@media(max-width:760px){#databg .dg{opacity:.28}}
 </style>
 </head>
 <body>
@@ -286,6 +311,34 @@ html,body{margin:0;background:#070a1c}
 
 <div class="aurora"><span></span><span></span><span></span></div>
 <canvas id="stars"></canvas>
+<div id="databg" aria-hidden="true">
+  <div class="dg" style="top:16vh;left:3vw">
+    <div class="dg-bars"><i style="height:38%;animation-delay:0s"></i><i style="height:66%;animation-delay:-.5s"></i><i style="height:52%;animation-delay:-1s"></i><i style="height:86%;animation-delay:-1.5s"></i><i style="height:100%;animation-delay:-2s"></i><i style="height:72%;animation-delay:-2.5s"></i><i style="height:58%;animation-delay:-3s"></i></div>
+  </div>
+  <div class="dg" style="top:34vh;right:4vw;animation-duration:8.5s">
+    <svg width="180" height="110" viewBox="0 0 180 110" fill="none">
+      <polyline points="4,94 36,64 68,78 100,40 132,54 176,12" stroke="var(--acc2)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <circle cx="36" cy="64" r="4" fill="#22d3ee"/><circle cx="100" cy="40" r="4" fill="#8b5cf6"/><circle cx="176" cy="12" r="4" fill="#f472b6"/>
+    </svg>
+  </div>
+  <div class="dg dg-spin" style="bottom:12vh;left:6vw">
+    <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="44" stroke="rgba(139,92,246,.22)" stroke-width="14"/>
+      <circle cx="60" cy="60" r="44" stroke="#8b5cf6" stroke-width="14" stroke-dasharray="110 276" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="44" stroke="#22d3ee" stroke-width="14" stroke-dasharray="70 276" stroke-dashoffset="-120" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="44" stroke="#f472b6" stroke-width="14" stroke-dasharray="46 276" stroke-dashoffset="-200" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="dg" style="bottom:18vh;right:7vw;animation-duration:6s">
+    <svg width="150" height="120" viewBox="0 0 150 120" fill="none" opacity=".9">
+      <line x1="18" y1="24" x2="74" y2="12" stroke="#8b5cf6" stroke-width="1.4"/><line x1="18" y1="24" x2="46" y2="72" stroke="#8b5cf6" stroke-width="1.4"/><line x1="74" y1="12" x2="126" y2="40" stroke="#8b5cf6" stroke-width="1.4"/><line x1="46" y1="72" x2="126" y2="40" stroke="#8b5cf6" stroke-width="1.4"/><line x1="46" y1="72" x2="92" y2="106" stroke="#8b5cf6" stroke-width="1.4"/><line x1="126" y1="40" x2="92" y2="106" stroke="#8b5cf6" stroke-width="1.4"/>
+      <circle cx="18" cy="24" r="4.5" fill="#22d3ee"/><circle cx="74" cy="12" r="5.5" fill="#8b5cf6"/><circle cx="126" cy="40" r="4.5" fill="#22d3ee"/><circle cx="46" cy="72" r="5.5" fill="#f472b6"/><circle cx="92" cy="106" r="4.5" fill="#22d3ee"/>
+    </svg>
+  </div>
+  <div class="dg" style="top:9vh;right:16vw;animation-duration:7.6s"><span class="dg-chip">7M+</span></div>
+  <div class="dg" style="bottom:30vh;left:12vw;animation-duration:6.8s;animation-delay:-2s"><span class="dg-chip">214K+</span></div>
+</div>
+
 
 <div id="intro">
   <div class="intro-bars"><i></i><i></i><i></i><i></i><i></i></div>
@@ -297,6 +350,7 @@ html,body{margin:0;background:#070a1c}
   <div class="logo">&lt;Asmaa /&gt;</div>
   <div class="nav-tools">
     <button class="tool-btn" id="langBtn">عربي</button>
+    <button class="tool-btn" id="liteBtn" title="Light mode: fewer effects, faster on slow devices" aria-pressed="false">⚡</button>
     <button class="tool-btn" id="themeBtn">☀️</button>
   </div>
 </nav>
@@ -744,7 +798,7 @@ function startTyped(){
 const cv=$("#stars"),cx=cv.getContext("2d");
 let W,H,pts=[];
 function resize(){W=cv.width=JW();H=cv.height=JH();
-  pts=Array.from({length:JW()<700?26:50},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
+  pts=Array.from({length:document.documentElement.classList.contains("lite")?(JW()<700?9:14):(JW()<700?26:50)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
 }
 addEventListener("resize",resize);resize();
 (function loop(){
@@ -755,7 +809,7 @@ addEventListener("resize",resize);resize();
     if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
     cx.beginPath();cx.arc(p.x,p.y,1.5,0,7);cx.fillStyle=light?"rgba(99,102,241,.45)":"rgba(140,160,255,.5)";cx.fill();
   }
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+  if(!document.documentElement.classList.contains("lite"))for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
     const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
     if(d<120*120){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);
       cx.strokeStyle=light?`rgba(99,102,241,${.12*(1-d/14400)})`:`rgba(139,92,246,${.16*(1-d/14400)})`;cx.stroke();}
@@ -1155,6 +1209,47 @@ window.addEventListener("hashchange", () => { if(location.hash === "#admin") gat
 if(location.hash === "#admin") gate();
 })();
 
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY="asmaa_lite";
+  function btn(){return document.getElementById("liteBtn");}
+  function paint(){
+    var b=btn(); if(!b) return;
+    var on=root.classList.contains("lite");
+    b.textContent = on ? "\u26a1" : "\u2728";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.title = on ? "Light mode on: fewer effects, faster on slow devices" : "Light mode off: full effects";
+  }
+  function set(on, remember){
+    root.classList.toggle("lite", !!on);
+    if(remember){ try{ localStorage.setItem(KEY, on ? "1" : "0"); }catch(e){} }
+    paint();
+    try{ window.dispatchEvent(new Event("resize")); }catch(e){}
+  }
+  window.__setLite = set;
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  if(saved==="1"||saved==="0"){ set(saved==="1", false); }
+  else {
+    var hc=navigator.hardwareConcurrency||8, dm=navigator.deviceMemory||8;
+    var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(hc<=4 || dm<=2 || rm) set(true, false);
+  }
+  document.addEventListener("click", function(e){
+    if(e.target && e.target.id==="liteBtn"){ set(!root.classList.contains("lite"), true); }
+  });
+  var frames=0, t0=0;
+  function tick(t){
+    if(!t0) t0=t; frames++;
+    if(t-t0<1500){ requestAnimationFrame(tick); return; }
+    var fps = frames/((t-t0)/1000);
+    var pref=null; try{ pref=localStorage.getItem(KEY); }catch(e){}
+    if(pref===null && fps<35 && !root.classList.contains("lite")) set(true, false);
+  }
+  setTimeout(function(){ requestAnimationFrame(tick); }, 1800);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", paint); else paint();
+})();
 </script>
 </body>
   </html>
