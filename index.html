@@ -346,12 +346,44 @@ html.lite #databg{display:none!important}
   <p data-i18n="intro_sub">Data Universe</p>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13c0-2 1.2-2.5 2.5-2.5S17 11 17 13v4"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V6a1.5 1.5 0 0 1 3 0v5M10 11V4.5a1.5 1.5 0 0 1 3 0V11M13 11V6a1.5 1.5 0 0 1 3 0v6M16 12V9a1.5 1.5 0 0 1 3 0v5c0 4-3 7-7 7-3 0-5-1.5-6.5-4L3 13a1.5 1.5 0 0 1 2.5-1.5L7 14"/></symbol>
+</defs></svg>
+<style>
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;pointer-events:none;flex:none}
+#i-bolt,symbol#i-bolt path{fill:currentColor}
+.tool-btn svg.i{width:17px;height:17px;vertical-align:middle}
+#liteBtn.on-lite svg.i path{fill:currentColor}
+#themeBtn .i-m{display:none}[data-theme="light"] #themeBtn .i-s{display:none}[data-theme="light"] #themeBtn .i-m{display:inline}
+.conn .ic svg.i{width:30px;height:30px;color:var(--acc2);stroke-width:1.6}
+.conn .ic{height:34px;display:grid;place-items:center}
+.cert .badge svg.i{width:24px;height:24px;color:#fff}
+.hello svg.i,.chip svg.i{color:var(--acc2);margin-inline-end:3px}
+@media(max-width:640px){.conn .ic svg.i{width:26px;height:26px}.cert .badge svg.i{width:20px;height:20px}}
+.logo.az{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;font-size:17px;letter-spacing:1px;background:var(--grad);-webkit-background-clip:border-box;background-clip:border-box;color:#fff;box-shadow:0 4px 14px rgba(139,92,246,.35),inset 0 0 0 1.5px rgba(255,255,255,.28);direction:ltr;font-weight:800}
+</style>
 <nav>
-  <div class="logo">&lt;Asmaa /&gt;</div>
+  <div class="logo az" aria-label="Asmaa Zaher">AZ</div>
   <div class="nav-tools">
     <button class="tool-btn" id="langBtn">عربي</button>
-    <button class="tool-btn" id="liteBtn" title="Light mode: fewer effects, faster on slow devices" aria-pressed="false">⚡</button>
-    <button class="tool-btn" id="themeBtn">☀️</button>
+    <button class="tool-btn" id="liteBtn" title="Light mode: fewer effects, faster on slow devices" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+    <button class="tool-btn" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true" class="i i-s"><use href="#i-sun"/></svg><svg class="i i-m" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg></button>
   </div>
 </nav>
 <div id="progress"></div>
@@ -362,7 +394,7 @@ html.lite #databg{display:none!important}
 
   <!-- HERO -->
   <section class="panel" id="p-hero" data-i="0" data-x="0" data-y="0">
-    <span class="hello" data-i18n="hello">👋 Welcome to my data universe</span>
+    <span class="hello"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg> <span data-i18n="hello">Welcome to my data universe</span></span>
     <h1 data-i18n="hero_title">I'm <em>Asmaa Zaher</em></h1>
     <div class="typed-line"><span id="typed"></span><span class="caret"></span></div>
     <div class="scroll-hint"><div class="mouse"></div><span data-i18n="scroll">Scroll to fly through my world</span></div>
@@ -378,9 +410,9 @@ html.lite #databg{display:none!important}
         <p data-i18n="about_p1" style="margin-bottom:12px">I'm a data analyst with hands-on experience supporting every department at Fadl Modern Languages Schools with Excel and Power BI analysis and reporting.</p>
         <p data-i18n="about_p2">I've built 7 dashboard projects in Power BI and Excel using star schema modeling, DAX and Power Query.</p>
         <div class="chips">
-          <span class="chip">📍 <b data-i18n="chip_loc">Giza, Egypt</b></span>
-          <span class="chip">🗣️ <b data-i18n="chip_lang">Arabic · English</b></span>
-          <span class="chip">🎓 <b data-i18n="chip_edu">Cairo University</b></span>
+          <span class="chip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> <b data-i18n="chip_loc">Giza, Egypt</b></span>
+          <span class="chip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg> <b data-i18n="chip_lang">Arabic · English</b></span>
+          <span class="chip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cap"/></svg> <b data-i18n="chip_edu">Cairo University</b></span>
         </div>
       </div>
     </div>
@@ -443,21 +475,21 @@ html.lite #databg{display:none!important}
     <span class="tag" data-i18n="cert_tag">Credentials</span>
     <h2 data-i18n="cert_title">Certifications</h2>
     <div class="cert">
-      <div class="badge">🎖️</div>
+      <div class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-medal"/></svg></div>
       <div>
         <h3>Google Data Analytics Professional Certificate</h3>
         <h4>Google (Coursera) · 2026</h4>
       </div>
     </div>
     <div class="cert">
-      <div class="badge">📊</div>
+      <div class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bars"/></svg></div>
       <div>
         <h3 data-i18n="cert2_t">Data Analysis Diploma (Excel and Power BI)</h3>
         <h4>Growth Level</h4>
       </div>
     </div>
     <div class="cert">
-      <div class="badge">📈</div>
+      <div class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trend"/></svg></div>
       <div>
         <h3 data-i18n="cert3_t">DataCamp certificate</h3>
         <h4>DataCamp</h4>
@@ -471,11 +503,11 @@ html.lite #databg{display:none!important}
     <h2 data-i18n="conn_title">Let's <em>connect</em></h2>
     <p data-i18n="conn_note" style="margin-bottom:20px">Call, email or message me on LinkedIn — I'm always happy to talk data.</p>
     <div class="conn-grid">
-      <a class="conn" href="https://linkedin.com/in/asmaa-zaher-6381b0256" target="_blank" rel="noopener"><div class="ic">💼</div><b>LinkedIn</b><span>asmaa-zaher-6381b0256</span></a>
-      <a class="conn" href="https://github.com/Asmaa-zaher" target="_blank" rel="noopener"><div class="ic">🐙</div><b>GitHub</b><span>Asmaa-zaher</span></a>
-      <a class="conn" href="tel:+201129745423"><div class="ic">📞</div><b data-i18n="conn_call">Phone</b><span>+20 112 974 5423</span></a>
-      <a class="conn" href="mailto:semamd63@gmail.com"><div class="ic">✉️</div><b data-i18n="conn_mail">Email me</b><span>semamd63@gmail.com</span></a>
-    <a class="conn" id="cvLink" href="#" target="_blank" rel="noopener" style="display:none"><div class="ic">📄</div><b data-i18n="conn_cv">My CV</b><span data-i18n="conn_cv_s">View the latest version</span></a></div>
+      <a class="conn" href="https://linkedin.com/in/asmaa-zaher-6381b0256" target="_blank" rel="noopener"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg></div><b>LinkedIn</b><span>asmaa-zaher-6381b0256</span></a>
+      <a class="conn" href="https://github.com/Asmaa-zaher" target="_blank" rel="noopener"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"/></svg></div><b>GitHub</b><span>Asmaa-zaher</span></a>
+      <a class="conn" href="tel:+201129745423"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></div><b data-i18n="conn_call">Phone</b><span>+20 112 974 5423</span></a>
+      <a class="conn" href="mailto:semamd63@gmail.com"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></div><b data-i18n="conn_mail">Email me</b><span>semamd63@gmail.com</span></a>
+    <a class="conn" id="cvLink" href="#" target="_blank" rel="noopener" style="display:none"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg></div><b data-i18n="conn_cv">My CV</b><span data-i18n="conn_cv_s">View the latest version</span></a></div>
   </section>
 
   <!-- END -->
@@ -490,7 +522,7 @@ html.lite #databg{display:none!important}
 
 
 <div id="ctrl"><button class="tool-btn" id="prevBtn" aria-label="Previous">‹</button><span id="ctrlCount">1 / 10</span><button class="tool-btn" id="nextBtn" aria-label="Next">›</button></div>
-<div id="modal" hidden><div class="m-card" role="dialog" aria-modal="true"><button class="tool-btn" id="mClose" aria-label="Close">✕</button><div id="mMedia"></div><div class="m-body"><h3 id="mTitle"></h3><div class="m-kpis" id="mKpis"></div><p id="mDesc"></p><div class="m-tags" id="mTags"></div><a class="btn" id="mGh" target="_blank" rel="noopener"></a></div></div></div>
+<div id="modal" hidden><div class="m-card" role="dialog" aria-modal="true"><button class="tool-btn" id="mClose" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button><div id="mMedia"></div><div class="m-body"><h3 id="mTitle"></h3><div class="m-kpis" id="mKpis"></div><p id="mDesc"></p><div class="m-tags" id="mTags"></div><a class="btn" id="mGh" target="_blank" rel="noopener"></a></div></div></div>
 
 </div>
 <script>
@@ -521,7 +553,7 @@ if(started)return;started=true;
 const I18N = {
   en: {
     intro_sub:"Data Universe",
-    hello:"👋 Welcome to my data universe",
+    hello:"Welcome to my data universe",
     hero_title:'I\'m <em>Asmaa Zaher</em>',
     scroll:"Scroll, swipe or use the arrows to fly through my world",
     about_tag:"About me",about_title:'Turning raw data into <em>clear decisions</em>',
@@ -538,7 +570,7 @@ const I18N = {
     exp1_p:"Provide data support to all departments, using Excel and Power BI for analysis and reporting, and report findings back to each department.",
     edu1_when:"Cairo, Egypt",edu1_role:"Bachelor of Specific Education, Department of Music",edu1_org:"Cairo University",
     cert_tag:"Credentials",cert_title:"Certifications",
-    cert2_t:"Data Analysis Diploma (Excel and Power BI)",cert3_t:"DataCamp certificate",details:"Details",m_gh:"View on GitHub ↗",
+    cert2_t:"Data Analysis Diploma (Excel and Power BI)",cert3_t:"DataCamp certificate",details:"Details",m_gh:"View on GitHub ›",
     conn_tag:"Connect",conn_title:'Let\'s <em>connect</em>',
     conn_note:"Call, email or message me on LinkedIn — I'm always happy to talk data.",
     conn_cv:"My CV",conn_cv_s:"View the latest version",conn_call:"Phone",conn_mail:"Email me",
@@ -549,7 +581,7 @@ const I18N = {
   },
   ar: {
     intro_sub:"عالم البيانات",
-    hello:"👋 أهلاً بك في عالم البيانات بتاعي",
+    hello:"أهلاً بك في عالم البيانات بتاعي",
     hero_title:'أنا <em>أسماء زاهر</em>',
     scroll:"انزل أو اسحب أو استخدم الأسهم واتفرج على عالمي",
     about_tag:"عنّي",about_title:'بحوّل البيانات الخام إلى <em>قرارات واضحة</em>',
@@ -566,7 +598,7 @@ const I18N = {
     exp1_p:"تقديم دعم البيانات لجميع الأقسام باستخدام Excel وPower BI للتحليل وإعداد التقارير، ورفع النتائج لكل قسم.",
     edu1_when:"القاهرة، مصر",edu1_role:"بكالوريوس التربية النوعية، قسم الموسيقى",edu1_org:"جامعة القاهرة",
     cert_tag:"الاعتمادات",cert_title:"الشهادات",
-    cert2_t:"دبلومة تحليل البيانات (Excel وPower BI)",cert3_t:"شهادة DataCamp",details:"التفاصيل",m_gh:"شاهد على GitHub ↗",
+    cert2_t:"دبلومة تحليل البيانات (Excel وPower BI)",cert3_t:"شهادة DataCamp",details:"التفاصيل",m_gh:"شاهد على GitHub ›",
     conn_tag:"تواصل",conn_title:'<em>تواصل</em> معي',
     conn_note:"اتصل بي أو راسلني على البريد أو LinkedIn — وسعيدة دائمًا بالكلام عن البيانات.",
     conn_cv:"الـ CV",conn_cv_s:"عرض أحدث نسخة",conn_call:"اتصل بي",conn_mail:"راسلني بريد",
@@ -675,7 +707,7 @@ function placeDecor(){
 function renderProjects(){
   const mk=(p,i)=>`
    <div class="proj" role="button" tabindex="0" data-pi="${i}" style="--pc:${p.color}">
-     <span class="go">${t("details")} ↗</span>
+     <span class="go">${t("details")} ›</span>
      ${p.img?`<img src="${p.img}" alt="${p.t[lang]}" loading="lazy">`:`<div class="fakechart" style="height:92px;padding:10px 18px 0;gap:7px" aria-hidden="true">${[40,70,55,88,62,76].map((h,k)=>`<i style="height:${h}%;animation-delay:${k*.12}s"></i>`).join("")}</div>`}
      <div class="pb"><h3>${p.t[lang]}</h3>
      <div class="ptags">${p.tags.slice(0,2).map(x=>`<span class="ptag">${x}</span>`).join("")}</div></div>
@@ -828,7 +860,6 @@ function applyLang(){
 $("#themeBtn").onclick=()=>{
   const d=document.documentElement;
   d.dataset.theme=d.dataset.theme==="light"?"":"light";
-  $("#themeBtn").textContent=d.dataset.theme==="light"?"🌙":"☀️";
 };
 $("#langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";applyLang();};
 
@@ -901,7 +932,7 @@ fetch("content.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():nul
 setTimeout(()=>$("#intro").classList.add("done"),1400);
 $("#intro").onclick=()=>$("#intro").classList.add("done");
 
-if(qp.get("theme")==="light"){document.documentElement.dataset.theme="light";$("#themeBtn").textContent="🌙";}
+if(qp.get("theme")==="light"){document.documentElement.dataset.theme="light"}
 if(qp.get("lang")==="ar"){lang="ar";}
 if(qp.get("nointro")==="1"){$("#intro").style.display="none";}
 if(qp.get("p")!==null&&qp.get("p")!==undefined){pLock=parseFloat(qp.get("p"));}
@@ -1051,7 +1082,7 @@ function shell(title){
   p.appendChild(el("div", {class: "adm-card"}, [
     el("div", {class: "adm-head"}, [
       el("b", {text: title}),
-      el("button", {class: "adm-x", onclick: close, text: "✕"})
+      el("button", {class: "adm-x", onclick: close, text: "x", "aria-label":"Close"})
     ]),
     el("div", {id: "admBody", class: "adm-body"})
   ]));
@@ -1225,7 +1256,7 @@ if(location.hash === "#admin") gate();
   function paint(){
     var b=btn(); if(!b) return;
     var on=root.classList.contains("lite");
-    b.textContent = on ? "\u26a1" : "\u2728";
+    b.classList.toggle("on-lite", !!on); b.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+(on?"bolt":"spark")+'"/></svg>';
     b.setAttribute("aria-pressed", on ? "true" : "false");
     b.title = on ? "Light mode on: fewer effects, faster on slow devices" : "Light mode off: full effects";
   }
